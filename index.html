@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="web_dashboard" name="shell-type">
+  <title>AgroSense IoT</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="assets/css/style.css" rel="stylesheet" />
+</head>
+
+<body class="bg-surface font-body-md text-body-md text-on-surface">
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col py-space-lg">
+    <div class="px-space-lg mb-space-xl flex items-center gap-space-sm">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span
+          class="material-symbols-outlined text-on-primary text-[20px]">eco</span></div><span
+        class="font-headline-sm text-headline-sm text-on-surface tracking-tight">AgroSense IoT</span>
+    </div>
+    <nav class="flex-1 px-space-md flex flex-col gap-space-xs"
+      data-active-classes="bg-primary-container text-on-primary-container font-bold">
+      <a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        data-path="index" href="index.html">
+        <span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>Ringkasan
+      </a>
+      <a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        data-path="sensor-ph-air" href="ph_kelembapan.html">
+        <span class="material-symbols-outlined mr-3 text-[20px]">water_drop</span>Sensor pH Air
+      </a>
+      <a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        data-path="kelembapan-tanah" href="Kelembapan Tanah.html">
+        <span class="material-symbols-outlined mr-3 text-[20px]">grass</span>Kelembapan Tanah
+      </a>
+      <a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        data-path="riwayat-data" href="Riwayat.html">
+        <span class="material-symbols-outlined mr-3 text-[20px]">history</span>Riwayat Data
+      </a>
+    </nav>
+  </aside>
+
+  <div class="pl-64">
+    <header
+      class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between">
+      <div
+        class="flex items-center gap-space-sm bg-primary-fixed text-on-primary-fixed px-space-md py-space-xs rounded-full">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span class="font-label-sm text-label-sm">Terhubung • 2 Sensor Aktif</span>
+      </div>
+      <div class="flex items-center gap-space-md">
+        <span id="header-time" class="font-body-sm text-body-sm text-on-surface-variant">Memuat waktu...</span>
+        <button
+          class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button>
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span
+            class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+      </div>
+    </header>
+
+    <main class="relative pt-16 bg-surface w-full px-margin">
+      <div class="flex flex-col w-full gap-space-lg pb-space-xl">
+        <!-- Top KPI Row: 3 Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter pt-space-md">
+          <!-- Card 1: pH Air -->
+          <div
+            class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-md transition-transform duration-200 hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-space-sm">
+              <div class="flex items-center gap-space-sm">
+                <div
+                  class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+                  <span class="material-symbols-outlined text-[18px]">water_drop</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface-variant">pH Air</span>
+              </div>
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span id="ph-status">Memuat...</span>
+              </span>
+            </div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="ph-value" class="font-metric-lg text-metric-lg text-on-surface tabular-nums">--</span>
+              <span class="font-label-lg text-label-lg text-on-surface-variant">pH</span>
+            </div>
+            <!-- Horizontal pH Spectrum Bar (0-14) -->
+            <div class="flex flex-col gap-1.5">
+              <div class="relative w-full h-2.5 rounded-full bg-surface-container overflow-visible flex">
+                <div class="h-full w-[42%] rounded-l-full bg-tertiary-fixed-dim"></div>
+                <div class="h-full w-[16%] bg-primary-fixed-dim"></div>
+                <div class="h-full w-[42%] rounded-r-full bg-secondary-fixed-dim"></div>
+                <!-- Active Marker -->
+                <div id="ph-marker"
+                  class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-[50%] w-4 h-4 rounded-full bg-surface-container-lowest shadow-md flex items-center justify-center transition-all duration-500">
+                  <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                </div>
+              </div>
+              <div
+                class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant tabular-nums">
+                <span>0 (Asam)</span>
+                <span class="text-on-surface">7.0</span>
+                <span>14 (Basa)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Kelembapan Tanah -->
+          <div
+            class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-md transition-transform duration-200 hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-space-sm">
+              <div class="flex items-center gap-space-sm">
+                <div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+                  <span class="material-symbols-outlined text-[18px]">grass</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface-variant">Kelembapan Tanah</span>
+              </div>
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span id="soil-status">Memuat...</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-space-md">
+              <div class="flex flex-col">
+                <div class="flex items-baseline gap-1">
+                  <span id="soil-value" class="font-metric-lg text-metric-lg text-on-surface tabular-nums">--</span>
+                  <span class="font-headline-sm text-headline-sm text-on-surface-variant">%</span>
+                </div>
+                <span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Target: 55%–75%</span>
+              </div>
+              <!-- Circular Moisture Gauge -->
+              <div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                  <circle class="stroke-surface-container" cx="32" cy="32" fill="none" r="26" stroke-width="6"></circle>
+                  <circle id="soil-ring-index" class="stroke-primary transition-all duration-500" cx="32" cy="32"
+                    fill="none" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" stroke-linecap="round"
+                    stroke-width="6"></circle>
+                </svg>
+                <span id="soil-value-ring"
+                  class="absolute font-label-sm text-label-sm text-primary tabular-nums">--%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+              <span>Sensor Capacitive</span>
+              <span class="text-primary font-label-md text-label-md">Real-time</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Gerbang IoT ESP32 -->
+          <div
+            class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between gap-space-md transition-transform duration-200 hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-space-sm">
+              <div class="flex items-center gap-space-sm">
+                <div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+                  <span class="material-symbols-outlined text-[18px]">router</span>
+                </div>
+                <span class="font-label-lg text-label-lg text-on-surface-variant">Gerbang IoT ESP32</span>
+              </div>
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Online • Stabil
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-baseline gap-2">
+                <span class="font-metric-lg text-metric-lg text-on-surface tabular-nums">2<span
+                    class="text-body-md text-on-surface-variant font-normal">/2 Sensor</span></span>
+                <span class="font-label-sm text-label-sm text-primary">100% Aktif</span>
+              </div>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">MCU: ESP32 (pH Air &amp; Soil Moisture)</span>
+            </div>
+            <div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-1">
+              <span>Update Terakhir</span>
+              <span id="last-updated" class="font-label-md text-label-md text-on-surface">--</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Middle Section: Tren Grafik -->
+        <div class="flex flex-col gap-space-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                <div>
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-secondary"></span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">Tren pH Air (24 Jam)</h2>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Pemantauan asam-basa • Zona
+                    optimal 6.5–7.5 pH</p>
+                </div>
+                <div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg self-start sm:self-auto">
+                  <button
+                    class="px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                    type="button">1J</button><button
+                    class="px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-colors"
+                    type="button">24J</button><button
+                    class="px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                    type="button">7H</button><button
+                    class="px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                    type="button">30H</button>
+                </div>
+              </div>
+              <div class="relative w-full h-56"><svg class="w-full h-full overflow-visible" preserveAspectRatio="none"
+                  viewBox="0 0 500 200">
+                  <defs>
+                    <linearGradient id="ph-optimal-grad" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#006398" stop-opacity="0.12"></stop>
+                      <stop offset="100%" stop-color="#006398" stop-opacity="0.04"></stop>
+                    </linearGradient>
+                  </defs>
+                  <rect fill="url(#ph-optimal-grad)" height="26" width="460" x="35" y="88"></rect><text
+                    class="fill-secondary font-label-sm text-label-sm" text-anchor="end" x="490" y="104">Optimal
+                    (6.5-7.5)</text>
+                  <line class="stroke-surface-container" stroke-dasharray="3 3" stroke-width="1" x1="35" x2="495"
+                    y1="20" y2="20"></line>
+                  <line class="stroke-surface-container" stroke-dasharray="3 3" stroke-width="1" x1="35" x2="495"
+                    y1="60" y2="60"></line>
+                  <line class="stroke-secondary" stroke-dasharray="4 2" stroke-width="1" x1="35" x2="495" y1="101"
+                    y2="101"></line>
+                  <line class="stroke-surface-container" stroke-dasharray="3 3" stroke-width="1" x1="35" x2="495"
+                    y1="140" y2="140"></line>
+                  <line class="stroke-surface-container" stroke-width="1" x1="35" x2="495" y1="180" y2="180"></line>
+                  <text class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="end"
+                    x="28" y="24">9.0</text><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="end" x="28"
+                    y="64">8.0</text><text class="fill-secondary font-label-sm text-label-sm font-bold tabular-nums"
+                    text-anchor="end" x="28" y="104">7.0</text><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="end" x="28"
+                    y="144">6.0</text><text class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums"
+                    text-anchor="end" x="28" y="184">5.0</text>
+                  <path class="stroke-secondary"
+                    d="M35 110 C 90 106, 140 114, 200 108 C 260 102, 310 106, 360 100 C 410 94, 460 106, 495 104"
+                    fill="none" stroke-linecap="round" stroke-width="2.5"></path>
+                  <circle class="fill-secondary" cx="495" cy="104" r="4"></circle><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="start" x="35"
+                    y="196">14:00</text><text class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums"
+                    text-anchor="middle" x="188" y="196">20:00</text><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="middle"
+                    x="341" y="196">04:00</text><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="end" x="495"
+                    y="196">Sekarang</text>
+                </svg></div>
+              <div
+                class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-1 border-t border-surface-container">
+                <span>Sensor: <strong class="text-on-surface">PH-4502C</strong></span>
+                <span class="text-primary font-label-md text-label-md">Firebase Live</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                <div>
+                  <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">Tren Kelembapan Tanah (24 Jam)</h2>
+                  </div>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Sensor kapasitif • Rentang target
+                    55%–75%</p>
+                </div>
+                <div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg self-start sm:self-auto">
+                  <button
+                    class="px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                    type="button">1J</button><button
+                    class="px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary shadow-sm transition-colors"
+                    type="button">24J</button><button
+                    class="px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                    type="button">7H</button><button
+                    class="px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                    type="button">30H</button>
+                </div>
+              </div>
+              <div class="relative w-full h-56"><svg class="w-full h-full overflow-visible" preserveAspectRatio="none"
+                  viewBox="0 0 500 200">
+                  <defs>
+                    <linearGradient id="moist-optimal-grad" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#005d42" stop-opacity="0.15"></stop>
+                      <stop offset="100%" stop-color="#005d42" stop-opacity="0.03"></stop>
+                    </linearGradient>
+                  </defs>
+                  <rect fill="url(#moist-optimal-grad)" height="40" width="460" x="35" y="50"></rect><text
+                    class="fill-primary font-label-sm text-label-sm" text-anchor="end" x="490" y="72">Target
+                    (55%-75%)</text>
+                  <line class="stroke-surface-container" stroke-dasharray="3 3" stroke-width="1" x1="35" x2="495"
+                    y1="20" y2="20"></line>
+                  <line class="stroke-surface-container" stroke-dasharray="3 3" stroke-width="1" x1="35" x2="495"
+                    y1="60" y2="60"></line>
+                  <line class="stroke-surface-container" stroke-dasharray="3 3" stroke-width="1" x1="35" x2="495"
+                    y1="100" y2="100"></line>
+                  <line class="stroke-surface-container" stroke-dasharray="3 3" stroke-width="1" x1="35" x2="495"
+                    y1="140" y2="140"></line>
+                  <line class="stroke-surface-container" stroke-width="1" x1="35" x2="495" y1="180" y2="180"></line>
+                  <text class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="end"
+                    x="28" y="24">90%</text><text class="fill-primary font-label-sm text-label-sm tabular-nums"
+                    text-anchor="end" x="28" y="64">75%</text><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="end" x="28"
+                    y="104">60%</text><text class="fill-primary font-label-sm text-label-sm tabular-nums"
+                    text-anchor="end" x="28" y="144">45%</text><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="end" x="28"
+                    y="184">30%</text>
+                  <path class="stroke-primary"
+                    d="M35 125 C 90 118, 140 100, 200 104 C 260 110, 310 88, 360 90 C 410 92, 460 76, 495 72"
+                    fill="none" stroke-linecap="round" stroke-width="2.5"></path>
+                  <circle class="fill-primary" cx="495" cy="72" r="4"></circle><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="start" x="35"
+                    y="196">14:00</text><text class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums"
+                    text-anchor="middle" x="188" y="196">20:00</text><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="middle"
+                    x="341" y="196">04:00</text><text
+                    class="fill-on-surface-variant font-label-sm text-label-sm tabular-nums" text-anchor="end" x="495"
+                    y="196">Sekarang</text>
+                </svg></div>
+              <div
+                class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant pt-1 border-t border-surface-container">
+                <span>Sensor: <strong class="text-on-surface">Capacitive Soil</strong></span>
+                <span class="text-primary font-label-md text-label-md">Firebase Live</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Section: Status Node Sensor IoT -->
+        <section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+            <div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface">Status Node Sensor IoT</h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Pemantauan langsung node ESP32 (pH Air
+                &amp; Kelembapan Tanah)</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+                  <th class="py-3 px-4 rounded-l-lg">ID Node</th>
+                  <th class="py-3 px-4">Lokasi</th>
+                  <th class="py-3 px-4">pH Air</th>
+                  <th class="py-3 px-4">Kelembapan Tanah</th>
+                  <th class="py-3 px-4">Sinyal</th>
+                  <th class="py-3 px-4 rounded-r-lg">Status</th>
+                </tr>
+              </thead>
+              <tbody id="node-status-body" class="font-body-md text-body-md text-on-surface">
+                <tr>
+                  <td colspan="6" class="py-4 px-4 text-center text-on-surface-variant">Menunggu data dari Firebase...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/firebase-iot.js"></script>
+</body>
+
+</html>

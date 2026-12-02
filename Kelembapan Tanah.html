@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_dashboard" name="shell-type" />
+  <title>AgroSense IoT</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="assets/css/style.css" rel="stylesheet" />
+</head>
+
+<body class="bg-surface font-body-md text-body-md text-on-surface">
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col py-space-lg">
+    <div class="px-space-lg mb-space-xl flex items-center gap-space-sm">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span
+          class="material-symbols-outlined text-on-primary text-[20px]">eco</span></div><span
+        class="font-headline-sm text-headline-sm text-on-surface tracking-tight">AgroSense IoT</span>
+    </div>
+    <nav class="flex-1 px-space-md flex flex-col gap-space-xs"
+      data-active-classes="bg-primary-container text-on-primary-container font-bold">
+      <a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        data-path="index" href="index.html">
+        <span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>Ringkasan
+      </a>
+      <a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        data-path="sensor-ph-air" href="ph_kelembapan.html">
+        <span class="material-symbols-outlined mr-3 text-[20px]">water_drop</span>Sensor pH Air
+      </a>
+      <a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        data-path="kelembapan-tanah" href="Kelembapan Tanah.html">
+        <span class="material-symbols-outlined mr-3 text-[20px]">grass</span>Kelembapan Tanah
+      </a>
+      <a class="flex items-center px-space-md py-space-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        data-path="riwayat-data" href="Riwayat.html">
+        <span class="material-symbols-outlined mr-3 text-[20px]">history</span>Riwayat Data
+      </a>
+    </nav>
+  </aside>
+
+  <div class="pl-64">
+    <header
+      class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between">
+      <div
+        class="flex items-center gap-space-sm bg-primary-fixed text-on-primary-fixed px-space-md py-space-xs rounded-full">
+        <span class="w-2 h-2 rounded-full bg-primary"></span>
+        <span class="font-label-sm text-label-sm">Terhubung • 2 Sensor Aktif</span>
+      </div>
+      <div class="flex items-center gap-space-md">
+        <span id="header-time" class="font-body-sm text-body-sm text-on-surface-variant">Memuat waktu...</span>
+        <button
+          class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button>
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span
+            class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+      </div>
+    </header>
+
+    <main class="relative pt-16 bg-surface w-full px-margin">
+      <div class="flex flex-col w-full pb-space-xl">
+        <!-- Header Konten Halaman -->
+        <section class="flex flex-col gap-space-sm mb-space-lg pt-space-md">
+          <div class="flex flex-wrap items-center justify-between gap-space-md">
+            <div class="flex flex-col">
+              <div
+                class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider mb-1">
+                <span>AgroSense Telemetri</span>
+                <span>•</span>
+                <span class="text-primary font-bold">Node Kelembapan Substrat</span>
+              </div>
+              <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Pemantauan Kelembapan Tanah
+              </h1>
+              <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-0.5">
+                Monitoring kadar air dan kelembapan tanah secara real-time melalui sensor analog ESP32.
+              </p>
+            </div>
+            <!-- Live Indicator Badge -->
+            <div
+              class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-sm rounded-full shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span
+                  class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary-container"></span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm text-primary font-bold">Firebase Live</span>
+                <span class="font-body-sm text-[10px] text-on-surface-variant leading-none">Sync Otomatis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Telemetry Context Metadata Badges -->
+          <div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+            <div
+              class="inline-flex items-center gap-1.5 bg-surface-container-low px-space-sm py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-primary">sensors</span>
+              <span>Sensor Aktif: Capacitive Soil Moisture (GPIO35)</span>
+            </div>
+            <div
+              class="inline-flex items-center gap-1.5 bg-surface-container-low px-space-sm py-1 rounded-full text-on-surface-variant font-label-sm text-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">schedule</span>
+              <span>Terakhir Diperbarui: <span id="last-updated" class="font-semibold text-on-surface">--</span></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Baris Kartu Metrik Utama (2 Cards Bento Grid) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter mb-space-lg">
+          <!-- Card 1: Persentase Kelembapan Terkini (7 Kolom Desktop) -->
+          <div
+            class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm relative overflow-hidden">
+            <div class="flex items-center justify-between gap-space-sm mb-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+                <span class="font-label-lg text-label-lg text-on-surface">Kelembapan Tanah Terkini</span>
+              </div>
+              <span
+                class="inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed px-space-sm py-0.5 rounded-full font-label-sm text-label-sm font-semibold">
+                Target: 30% - 60% (Lembap)
+              </span>
+            </div>
+            <div class="flex items-center justify-between py-space-sm">
+              <div class="flex flex-col">
+                <div class="flex items-baseline gap-1">
+                  <span id="soil-value"
+                    class="font-metric-lg text-metric-lg text-on-surface font-bold tracking-tight">--</span>
+                  <span class="font-headline-md text-headline-md text-primary font-bold">%</span>
+                </div>
+                <p id="soil-status" class="font-label-md text-label-md text-primary-container font-semibold mt-0.5">
+                  Memuat status...
+                </p>
+                <div class="flex items-center gap-1 mt-2 text-primary font-label-sm text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]">sensors</span>
+                  <span class="text-on-surface-variant font-normal">Pembacaan real-time dari ESP32</span>
+                </div>
+              </div>
+              <!-- Gauge Progress Ring SVG -->
+              <div class="relative w-28 h-28 flex items-center justify-center shrink-0">
+                <svg class="w-full h-full -rotate-90 transform" viewbox="0 0 100 100">
+                  <!-- Background track -->
+                  <circle class="text-surface-container" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor"
+                    stroke-width="9"></circle>
+                  <!-- Value progress -->
+                  <circle id="soil-ring-detail" class="text-primary-container transition-all duration-700" cx="50"
+                    cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2"
+                    stroke-dashoffset="251.2" stroke-linecap="round" stroke-width="9"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span class="material-symbols-outlined text-[20px] text-primary-container">water_drop</span>
+                  <span class="font-label-sm text-[10px] text-on-surface-variant font-medium mt-0.5">Soil %</span>
+                </div>
+              </div>
+            </div>
+            <!-- Sub-Bar Range Visualization -->
+            <div class="mt-space-sm pt-space-xs bg-surface-container-low rounded-lg p-space-sm">
+              <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[11px] mb-1.5">
+                <span>0% Kering</span>
+                <span class="text-primary font-bold">30% - 60% Lembap</span>
+                <span>100% Basah</span>
+              </div>
+              <div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden relative">
+                <!-- Optimal Target Zone Band -->
+                <div class="absolute left-[30%] right-[40%] top-0 bottom-0 bg-primary-fixed"></div>
+                <!-- Actual Value Marker Line -->
+                <div id="soil-marker"
+                  class="absolute left-[0%] top-0 bottom-0 w-1 bg-primary-container z-10 -ml-0.5 transition-all duration-500">
+                </div>
+                <!-- Moisture Fill Bar -->
+                <div id="soil-bar" class="h-full bg-primary-container/85 rounded-full transition-all duration-500"
+                  style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Integritas Sensor & ADC (5 Kolom Desktop) -->
+          <div
+            class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm">
+            <div class="flex items-center justify-between mb-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[20px] text-primary">precision_manufacturing</span>
+                <span class="font-label-lg text-label-lg text-on-surface">Integritas &amp; Diagnostik Sensor</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-primary">verified</span>
+            </div>
+            <div class="grid grid-cols-2 gap-space-sm my-auto">
+              <div class="p-3 rounded-lg bg-surface-container-low flex flex-col">
+                <span class="font-label-sm text-[11px] text-on-surface-variant">Tipe Sensor</span>
+                <span class="font-label-md text-label-md text-on-surface font-bold truncate mt-0.5">Kapasitif v1.2</span>
+                <span class="text-[10px] text-primary font-semibold">Anti-Korosi</span>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low flex flex-col">
+                <span class="font-label-sm text-[11px] text-on-surface-variant">ADC Mentah</span>
+                <span id="soil-raw" class="font-metric-sm text-metric-sm text-on-surface font-bold mt-0.5">--</span>
+                <span class="text-[10px] text-on-surface-variant font-mono">Skala 0 – 4095</span>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low flex flex-col">
+                <span class="font-label-sm text-[11px] text-on-surface-variant">Pin Mikrokontroler</span>
+                <span class="font-metric-sm text-metric-sm text-on-surface font-bold mt-0.5">GPIO35</span>
+                <span class="text-[10px] text-primary font-semibold">ADC1 (WiFi Safe)</span>
+              </div>
+              <div class="p-3 rounded-lg bg-surface-container-low flex flex-col">
+                <span class="font-label-sm text-[11px] text-on-surface-variant">Tegangan Kerja</span>
+                <span class="font-metric-sm text-metric-sm text-on-surface font-bold mt-0.5">3.3 V</span>
+                <span class="text-[10px] text-on-surface-variant">Resolusi 12-bit</span>
+              </div>
+            </div>
+            <div class="pt-space-xs flex items-center justify-between text-on-surface-variant font-body-sm text-[11px]">
+              <span>Kalibrasi: Kering 3200 / Basah 1400</span>
+              <span class="text-primary font-semibold">20 Sampel/Baca</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bagian Bawah: Tabel Riwayat Pembacaan + Keterangan Indikator -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+          <!-- Tabel Riwayat Pembacaan Kelembapan Terbaru (8 Kolom Desktop) -->
+          <div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-md">
+              <div>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Riwayat Telemetri Terbaru
+                </h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Log pembacaan kelembapan tanah terbaru dari
+                  Firebase Realtime Database</p>
+              </div>
+            </div>
+            <!-- Telemetry Table -->
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+                    <th class="py-2.5 px-space-sm rounded-l">Waktu (WIB)</th>
+                    <th class="py-2.5 px-space-sm">Node Sensor</th>
+                    <th class="py-2.5 px-space-sm">Nilai Kelembapan</th>
+                    <th class="py-2.5 px-space-sm">ADC Mentah</th>
+                    <th class="py-2.5 px-space-sm rounded-r">Status Kondisi</th>
+                  </tr>
+                </thead>
+                <tbody id="soil-history-body" class="font-body-md text-body-md divide-y-0 text-on-surface">
+                  <tr>
+                    <td colspan="5" class="py-4 px-space-sm text-center text-on-surface-variant">Menunggu data riwayat
+                      dari Firebase...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Table Footer Indicator -->
+            <div
+              class="flex items-center justify-between pt-space-md text-on-surface-variant font-label-sm text-label-sm">
+              <span>Menampilkan 5 pembacaan sensor teranyar</span>
+              <a class="text-primary font-semibold hover:underline flex items-center gap-0.5" href="Riwayat.html">
+                Lihat Semua Riwayat
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Keterangan Indikator (4 Kolom Desktop) -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter">
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[20px] text-primary">menu_book</span>
+                <h3 class="font-label-lg text-label-lg text-on-surface">Keterangan Indikator Kelembapan</h3>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Kategori status berdasarkan logika kalibrasi pada ESP32:
+              </p>
+              <div class="flex flex-col gap-2 pt-1">
+                <!-- Kering -->
+                <div class="p-space-xs rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+                  <div class="w-3 h-3 rounded-full bg-error mt-0.5 shrink-0"></div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-sm text-label-sm font-bold text-on-surface">Kering (&lt; 30%)</span>
+                      <span class="text-error font-semibold text-[10px]">Perlu Siram</span>
+                    </div>
+                    <p class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">
+                      Substrat kekurangan cadangan air. Segera lakukan penyiraman.
+                    </p>
+                  </div>
+                </div>
+                <!-- Lembap -->
+                <div class="p-space-xs rounded-lg bg-primary-fixed/30 flex items-start gap-space-sm">
+                  <div class="w-3 h-3 rounded-full bg-primary-container mt-0.5 shrink-0"></div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-sm text-label-sm font-bold text-primary">Lembap (30% - 60%)</span>
+                      <span class="text-primary font-semibold text-[10px]">Ideal</span>
+                    </div>
+                    <p class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">
+                      Keseimbangan aerasi akar dan ketersediaan air tercapai secara optimal.
+                    </p>
+                  </div>
+                </div>
+                <!-- Basah -->
+                <div class="p-space-xs rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+                  <div class="w-3 h-3 rounded-full bg-secondary-container mt-0.5 shrink-0"></div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-sm text-label-sm font-bold text-on-surface">Basah (&gt;= 60%)</span>
+                      <span class="text-secondary font-semibold text-[10px]">Tinggi</span>
+                    </div>
+                    <p class="font-body-sm text-[11px] text-on-surface-variant mt-0.5">
+                      Kadar air substrat sangat tinggi. Hentikan penyiraman sementara.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/firebase-iot.js"></script>
+</body>
+
+</html>
