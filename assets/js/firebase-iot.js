@@ -1,7 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-// PERTAHANKAN firebaseConfig MILIK ANDA DI SINI
 const firebaseConfig = {
   apiKey: "AIzaSyB8q-_KnVde8Py6JylhqJP6ntaTKeiWIcU",
   authDomain: "monitoring-green-house-770f4.firebaseapp.com",
@@ -35,13 +34,17 @@ onValue(ref(db, "sensor/current"), (snapshot) => {
   const data = snapshot.val();
   if (!data) return;
 
-  const ph      = Number(data.ph ?? 0);
-  const phVolt  = Number(data.ph_voltage ?? 0);
-  const phStat  = data.ph_status ?? "-";
-  const soil    = Number(data.soil_percent ?? 0);
-  const soilRaw = data.soil_raw ?? 0;
+  const ph       = Number(data.ph ?? 0);
+  const phVolt   = Number(data.ph_voltage ?? 0);
+  const phStat   = data.ph_status ?? "-";
+  const soil     = Number(data.soil_percent ?? 0);
+  const soilRaw  = data.soil_raw ?? 0;
   const soilStat = data.soil_status ?? "-";
-  const waktu   = formatTime(data.timestamp);
+  const waktu    = formatTime(data.timestamp);
+
+  // Batasi nilai visual untuk gauge & progress bar
+  const clampedPh   = Math.min(14, Math.max(0, ph));
+  const clampedSoil = Math.min(100, Math.max(0, soil));
 
   // Update teks nilai & status (berlaku di semua halaman)
   setText("ph-value", ph.toFixed(2));
@@ -49,7 +52,7 @@ onValue(ref(db, "sensor/current"), (snapshot) => {
   setText("ph-voltage", phVolt.toFixed(3));
 
   setText("soil-value", soil.toFixed(1));
-  setText("soil-value-ring", `${soil.toFixed(0)}%`);
+  setText("soil-value-ring", `${clampedSoil.toFixed(0)}%`);
   setText("soil-status", soilStat);
   setText("soil-raw", soilRaw);
 
@@ -59,32 +62,31 @@ onValue(ref(db, "sensor/current"), (snapshot) => {
   // Update posisi marker bar pH di index.html (skala 0-14)
   const phMarker = document.getElementById("ph-marker");
   if (phMarker) {
-    const pct = Math.min(100, Math.max(0, (ph / 14) * 100));
-    phMarker.style.left = `${pct}%`;
+    phMarker.style.left = `${(clampedPh / 14) * 100}%`;
   }
 
   // Update jarum gauge pH di ph_kelembapan.html (-90deg s/d +90deg)
   const phNeedle = document.getElementById("ph-needle");
   if (phNeedle) {
-    const deg = ((ph / 14) * 180) - 90;
+    const deg = ((clampedPh / 14) * 180) - 90;
     phNeedle.setAttribute("transform", `rotate(${deg.toFixed(1)}, 120, 120)`);
   }
 
   // Update progress ring Soil di index.html (keliling 163.36)
   const soilRingIndex = document.getElementById("soil-ring-index");
   if (soilRingIndex) {
-    soilRingIndex.setAttribute("stroke-dashoffset", (163.36 * (1 - soil / 100)).toFixed(2));
+    soilRingIndex.setAttribute("stroke-dashoffset", (163.36 * (1 - clampedSoil / 100)).toFixed(2));
   }
 
   // Update progress ring & bar Soil di Kelembapan Tanah.html (keliling 251.2)
   const soilRingDetail = document.getElementById("soil-ring-detail");
   if (soilRingDetail) {
-    soilRingDetail.setAttribute("stroke-dashoffset", (251.2 * (1 - soil / 100)).toFixed(2));
+    soilRingDetail.setAttribute("stroke-dashoffset", (251.2 * (1 - clampedSoil / 100)).toFixed(2));
   }
   const soilBar = document.getElementById("soil-bar");
-  if (soilBar) soilBar.style.width = `${soil}%`;
+  if (soilBar) soilBar.style.width = `${clampedSoil}%`;
   const soilMarker = document.getElementById("soil-marker");
-  if (soilMarker) soilMarker.style.left = `${soil}%`;
+  if (soilMarker) soilMarker.style.left = `${clampedSoil}%`;
 
   // Update tabel Status Node di index.html
   const nodeBody = document.getElementById("node-status-body");
@@ -114,8 +116,8 @@ onValue(query(ref(db, "sensor/history"), limitToLast(25)), (snapshot) => {
   const list = Object.values(data).reverse();
 
   // Hitung KPI rata-rata untuk Riwayat.html
-  const avgPh = list.reduce((a, b) => a + Number(b.ph || 0), 0) / list.length;
-  const avgSoil = list.reduce((a, b) => a + Number(b.soil_percent || 0), 0) / list.length;
+  const avgPh = list.reduce((a, b) => a + Number(b.ph ?? 0), 0) / list.length;
+  const avgSoil = list.reduce((a, b) => a + Number(b.soil_percent ?? 0), 0) / list.length;
   setText("total-records", list.length);
   setText("avg-ph", avgPh.toFixed(2));
   setText("avg-soil", avgSoil.toFixed(1));
@@ -125,12 +127,12 @@ onValue(query(ref(db, "sensor/history"), limitToLast(25)), (snapshot) => {
   if (historyBody) {
     historyBody.innerHTML = list.map((item) => `
       <tr class="hover:bg-surface-container-low/60 transition-colors border-b border-surface-container-low">
-        <td class="py-space-sm px-space-md font-mono text-body-sm">${formatTime(item.timestamp)}</td>
-        <td class="py-space-sm px-space-md font-bold">ESP32-MAIN</td>
-        <td class="py-space-sm px-space-md font-mono font-semibold">${Number(item.ph).toFixed(2)} pH (${item.ph_status})</td>
-        <td class="py-space-sm px-space-md font-mono">${Number(item.ph_voltage).toFixed(3)} V</td>
-        <td class="py-space-sm px-space-md font-mono font-semibold">${Number(item.soil_percent).toFixed(1)}% (${item.soil_status})</td>
-        <td class="py-space-sm px-space-md font-mono">${item.soil_raw}</td>
+        <td class="py-space-sm px-space-md font-mono text-body-sm whitespace-nowrap">${formatTime(item.timestamp)}</td>
+        <td class="py-space-sm px-space-md font-bold whitespace-nowrap">ESP32-MAIN</td>
+        <td class="py-space-sm px-space-md font-mono font-semibold whitespace-nowrap">${Number(item.ph ?? 0).toFixed(2)} pH (${item.ph_status ?? "-"})</td>
+        <td class="py-space-sm px-space-md font-mono whitespace-nowrap">${Number(item.ph_voltage ?? 0).toFixed(3)} V</td>
+        <td class="py-space-sm px-space-md font-mono font-semibold whitespace-nowrap">${Number(item.soil_percent ?? 0).toFixed(1)}% (${item.soil_status ?? "-"})</td>
+        <td class="py-space-sm px-space-md font-mono whitespace-nowrap">${item.soil_raw ?? "-"}</td>
       </tr>
     `).join("");
   }
@@ -140,12 +142,12 @@ onValue(query(ref(db, "sensor/history"), limitToLast(25)), (snapshot) => {
   if (phHistoryBody) {
     phHistoryBody.innerHTML = list.slice(0, 5).map((item) => `
       <tr class="hover:bg-surface-container-low/50 transition-colors">
-        <td class="py-3 px-space-md font-semibold">${formatTime(item.timestamp)}</td>
-        <td class="py-3 px-space-md font-mono text-on-surface-variant">ESP32-PH</td>
-        <td class="py-3 px-space-md font-bold text-primary">${Number(item.ph).toFixed(2)} pH</td>
-        <td class="py-3 px-space-md font-mono">${Number(item.ph_voltage).toFixed(3)} V</td>
-        <td class="py-3 px-space-md text-right">
-          <span class="inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed px-2.5 py-0.5 rounded-full font-semibold">${item.ph_status}</span>
+        <td class="py-3 px-space-md font-semibold whitespace-nowrap">${formatTime(item.timestamp)}</td>
+        <td class="py-3 px-space-md font-mono text-on-surface-variant whitespace-nowrap">ESP32-PH</td>
+        <td class="py-3 px-space-md font-bold text-primary whitespace-nowrap">${Number(item.ph ?? 0).toFixed(2)} pH</td>
+        <td class="py-3 px-space-md font-mono whitespace-nowrap">${Number(item.ph_voltage ?? 0).toFixed(3)} V</td>
+        <td class="py-3 px-space-md text-right whitespace-nowrap">
+          <span class="inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed px-2.5 py-0.5 rounded-full font-semibold">${item.ph_status ?? "-"}</span>
         </td>
       </tr>
     `).join("");
@@ -156,12 +158,12 @@ onValue(query(ref(db, "sensor/history"), limitToLast(25)), (snapshot) => {
   if (soilHistoryBody) {
     soilHistoryBody.innerHTML = list.slice(0, 5).map((item) => `
       <tr class="hover:bg-surface-container-low/50 transition-colors">
-        <td class="py-space-sm px-space-sm font-mono text-body-sm">${formatTime(item.timestamp)}</td>
-        <td class="py-space-sm px-space-sm font-semibold">ESP32-SOIL</td>
-        <td class="py-space-sm px-space-sm font-bold text-primary">${Number(item.soil_percent).toFixed(1)}%</td>
-        <td class="py-space-sm px-space-sm font-mono text-on-surface-variant">${item.soil_raw}</td>
-        <td class="py-space-sm px-space-sm">
-          <span class="inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed px-space-sm py-0.5 rounded-full text-[11px] font-semibold">${item.soil_status}</span>
+        <td class="py-space-sm px-space-sm font-mono text-body-sm whitespace-nowrap">${formatTime(item.timestamp)}</td>
+        <td class="py-space-sm px-space-sm font-semibold whitespace-nowrap">ESP32-SOIL</td>
+        <td class="py-space-sm px-space-sm font-bold text-primary whitespace-nowrap">${Number(item.soil_percent ?? 0).toFixed(1)}%</td>
+        <td class="py-space-sm px-space-sm font-mono text-on-surface-variant whitespace-nowrap">${item.soil_raw ?? "-"}</td>
+        <td class="py-space-sm px-space-sm whitespace-nowrap">
+          <span class="inline-flex items-center gap-1 bg-primary-fixed text-on-primary-fixed px-space-sm py-0.5 rounded-full text-[11px] font-semibold">${item.soil_status ?? "-"}</span>
         </td>
       </tr>
     `).join("");

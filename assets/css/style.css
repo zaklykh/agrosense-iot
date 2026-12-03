@@ -40,6 +40,7 @@ aside {
 
   body {
     overscroll-behavior: none;
+    overflow-x: clip;
   }
 
   main > :first-child {
@@ -114,6 +115,7 @@ aside {
   text-align: center;
 }
 
+/* Tablet (768px - 1023px) */
 @media (min-width: 768px) and (max-width: 1023px) {
   #agrosense-sidebar {
     width: 5rem;
@@ -148,13 +150,19 @@ aside {
   }
 }
 
+/* Mobile (< 768px) */
 @media (max-width: 767px) {
   #agrosense-sidebar {
     top: auto;
     bottom: 0;
+    left: 0;
+    right: 0;
     width: 100%;
     height: 4.5rem;
     padding: 0.35rem 0.5rem;
+    background: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
   }
 
   #agrosense-sidebar > div:first-child {
@@ -163,25 +171,35 @@ aside {
 
   #agrosense-sidebar nav {
     flex-direction: row;
-    justify-content: space-around;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    height: 100%;
     gap: 0;
     padding: 0;
   }
 
+  /* 4 menu aktif -> masing-masing tepat 25% */
   #agrosense-sidebar .nav-indicator {
-    top: 0;
+    top: 0.35rem;
+    bottom: 0.35rem;
     left: 0;
     right: auto;
-    bottom: 0;
     height: auto;
-    width: 20%;
+    width: 25%;
+    border-radius: 1rem;
   }
 
   #agrosense-sidebar a[data-path] {
     justify-content: center;
-    width: 20%;
+    width: 25%;
+    flex: 0 0 25%;
     min-height: 3.8rem;
-    padding: 0.4rem 0;
+    padding: 0;
+  }
+
+  #agrosense-sidebar a[data-path]:hover {
+    transform: none;
   }
 
   #agrosense-sidebar a[data-path] .material-symbols-outlined {
@@ -206,10 +224,43 @@ aside {
 
   header {
     left: 0 !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    gap: 0.5rem;
+  }
+
+  header > div:first-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.35rem 0.75rem !important;
   }
 
   main {
-    padding-bottom: 5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-bottom: 6.5rem !important;
+  }
+
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Layar HP kecil (< 640px) */
+@media (max-width: 639px) {
+  #header-time {
+    display: none !important;
+  }
+
+  h1 {
+    font-size: 1.5rem !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Agar legenda pH (Asam / Netral / Basa) rapi & tidak kepotong */
+  main .bg-surface-container-low.rounded-lg {
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 }
 
